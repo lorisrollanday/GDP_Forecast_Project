@@ -1,0 +1,12 @@
+# The goal of .gitignore is to tell Git which files or folders it should not track or commit in a repository
+
+# Virtual environment
+venv/
+.env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/

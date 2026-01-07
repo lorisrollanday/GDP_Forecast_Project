@@ -1,0 +1,1 @@
+# The goal of __init__.py in Python is to define and initialize a package and control how it behaves when it’s imported
