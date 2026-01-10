@@ -3,6 +3,8 @@ from sklearn.ensemble import RandomForestRegressor
 from xgboost import XGBRegressor
 from sklearn.linear_model import LinearRegression
 
+#Creations of functions to train the 4 models
+
 # Function to train the Random Forest model
 def train_random_forest(X_train, y_train, n_estimators=100, random_state=42):
     """

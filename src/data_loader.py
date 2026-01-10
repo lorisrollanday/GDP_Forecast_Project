@@ -56,7 +56,7 @@ def load_and_clean_data(gov_path, economic_path):
     
     return df_final.dropna()
 
-# Split the data for the training and the testing
+# Split the data for the training and the testing using the classical 80% for train, 20% for test
 def split_data(df, target_col="GDP growth (annual %)", test_size=0.2, random_state=42):
     # Select only lagged features as predictors
     features = [c for c in df.columns if "_lag" in c]
@@ -80,6 +80,7 @@ def create_data_visualizations(df_final, country_code="FRA", output_base="result
     if all(col in df_final.columns for col in lag_cols): # We check if all the columns are in the dataframe
         plt.figure(figsize=(10, 8))
         corr_matrix = df_final[lag_cols].corr() # Get the correlation matrix
+        #rename to have a better readability
         rename_map = {
             "Expenditure, General government, Percent of GDP_lag": "Expenditure lag",
             "GDP growth (annual %)_lag": "GDP Growth lag",

@@ -12,17 +12,17 @@ from src.models import (
 )
 from src.evaluation import evaluate_and_save, xgb_feature_importance_save
 
-# Paths
+# Paths to the raw data files
 GOV_DATA = "data/raw/GovExp%.csv"
 ECON_DATA = "data/raw/Infl-Gdp-unempl.csv"
 # Country code for data visualization
 COUNTRY_CODE = "CHE"
 
 def main():
-    # 1. Setup folders
+    # 1. Setup folders for results if they don't exist
     os.makedirs("results/figures", exist_ok=True)
 
-    # 2. Data Loading & Splitting
+    # 2. Data Loading and Splitting
     print("Pre-processing data...")
     df = load_and_clean_data(GOV_DATA, ECON_DATA)
     create_data_visualizations(df, country_code=COUNTRY_CODE)

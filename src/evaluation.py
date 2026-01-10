@@ -5,7 +5,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import json
 import os
 
-# Function to evaluate our model
+# Function to evaluate our model based on MAE, MSE and R2 and save the results
 def evaluate_and_save(y_true, y_pred, model_name, output_dir):
     metrics = {
         "MAE": mean_absolute_error(y_true, y_pred),
@@ -13,11 +13,11 @@ def evaluate_and_save(y_true, y_pred, model_name, output_dir):
         "R2": r2_score(y_true, y_pred)
     }
     
-    # Save metrics on a json file
+    # Save metrics on a json file to store the results
     with open(os.path.join(output_dir, f"{model_name}_metrics.json"), "w") as f:
         json.dump(metrics, f, indent=4)
     
-    # Prediction Plot
+    # Actual vs Predicted value to visualize the performance of the model
     plt.figure(figsize=(10, 6))
     plt.scatter(y_true, y_pred, alpha=0.5) # Plot the point 
     plt.plot([y_true.min(), y_true.max()], [y_true.min(), y_true.max()], '--r') # Plot the line
@@ -29,7 +29,7 @@ def evaluate_and_save(y_true, y_pred, model_name, output_dir):
     
     return metrics
 
-# Function to save XGBoost feature importance
+# Function to save XGBoost feature to analyze feature importance
 def xgb_feature_importance_save(model, model_name, output_dir="results"):
     booster = model.get_booster() # Get booster to have access to feature importance
     importance = booster.get_score(importance_type='gain')
